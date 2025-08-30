@@ -8,7 +8,6 @@ import { House } from '../../../core/models/housing/house.model';
 export type IsAuthedFn = () => boolean;
 export type EditHandler = (id: string) => void;
 
-/** Strongly-typed action cell renderer (no implicit any). */
 export function actionCellRenderer(isAuthed: IsAuthedFn, onEdit: EditHandler) {
   return (
     params: ICellRendererParams<House, number, unknown>
@@ -22,7 +21,6 @@ export function actionCellRenderer(isAuthed: IsAuthedFn, onEdit: EditHandler) {
   };
 }
 
-/** Column defs for the House grid (kept minimal). */
 export function createHouseColumnDefs(
   isAuthed: IsAuthedFn,
   onEdit: EditHandler

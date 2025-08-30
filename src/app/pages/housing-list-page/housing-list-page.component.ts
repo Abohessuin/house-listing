@@ -25,12 +25,10 @@ export class HousingListPageComponent implements OnInit {
   }
 
   createHouse() {
-    // Part 7 will open a dialog here.
     console.log('Create house (dialog comes in Part 7)');
   }
 
   onEdit(id: string) {
-    // Part 7 will open the edit dialog here.
     console.log('Edit house id:', id);
   }
 }

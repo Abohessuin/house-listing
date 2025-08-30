@@ -1,5 +1,4 @@
 <div class="space-y-6">
-  <!-- Header row -->
   <div class="flex items-center gap-4">
     <h1 class="text-2xl font-semibold">Housing</h1>
     <span class="flex-1"></span>
@@ -11,7 +10,6 @@
     }
   </div>
 
-  <!-- Sections by model -->
   @for (group of housing.modelsWithHouses(); track group.model.id) {
   <app-model-section
     class="block"

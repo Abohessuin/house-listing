@@ -52,7 +52,6 @@ export const HousingStore = signalStore(
     ),
   })),
 
-  // Parent-only primitives
   withMethods((store) => ({
     clear() {
       patchState(

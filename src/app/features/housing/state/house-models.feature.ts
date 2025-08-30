@@ -55,7 +55,6 @@ export function withHouseModelsFeature() {
         );
       },
 
-      /** Optional: update by id for symmetry */
       updateHouseModel(id: string, partial: Partial<HouseModeling>) {
         patchState(
           store,
@@ -69,7 +68,6 @@ export function withHouseModelsFeature() {
         );
       },
 
-      /** Clear collection */
       clearHouseModels() {
         patchState(
           store,
@@ -78,7 +76,6 @@ export function withHouseModelsFeature() {
       },
     })),
 
-    // Array-first selectors
     withComputed(({ houseModelingEntitiesEntities }) => ({
       houseModelingList: computed(() => houseModelingEntitiesEntities()),
       houseModelsByCode: computed(() =>
