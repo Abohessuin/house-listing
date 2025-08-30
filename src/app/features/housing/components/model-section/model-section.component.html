@@ -1,0 +1,45 @@
+<mat-card class="overflow-hidden rounded-2xl shadow-md">
+  <img
+    [src]="model.media.banner || placeholderSrc"
+    (error)="onBannerError($event)"
+    loading="lazy"
+    alt="model image"
+    class="w-full h-48 object-cover"
+  />
+
+  <button
+    type="button"
+    class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-gray-50 focus:outline-none"
+    (click)="toggleExpanded()"
+    [attr.aria-expanded]="expanded()"
+  >
+    <h2 class="text-lg font-semibold flex-1">
+      {{ model.media.title || model.model }}
+    </h2>
+
+    <span
+      class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 uppercase tracking-wide mr-2"
+    >
+      {{ model.houseType }}
+    </span>
+
+    <mat-icon
+      class="transition-transform duration-200"
+      [class.rotate-180]="expanded()"
+      >expand_more</mat-icon
+    >
+  </button>
+
+  @if (expanded() && model.media.description) {
+  <div class="px-4 pb-3 -mt-2">
+    <p class="text-sm text-gray-600">{{ model.media.description }}</p>
+  </div>
+  } @if (expanded()) {
+  <div class="p-4 pt-0">
+    <app-house-grid
+      [rowData]="houses"
+      (edit)="edit.emit($event)"
+    ></app-house-grid>
+  </div>
+  }
+</mat-card>

@@ -1,13 +1,9 @@
 import { Routes } from '@angular/router';
+import { HousingListPageComponent } from './pages/housing-list-page/housing-list-page.component';
 
 export const routes: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('./pages/housing-list-page/housing-list-page.component').then(
-        (c) => c.HousingListPageComponent
-      ),
-  },
+  { path: '', component: HousingListPageComponent },
+
   {
     path: 'login',
     loadComponent: () =>

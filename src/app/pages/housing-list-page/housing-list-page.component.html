@@ -1,3 +1,23 @@
-<p>
-  housing-list-page works!
-</p>
+<div class="space-y-6">
+  <!-- Header row -->
+  <div class="flex items-center gap-4">
+    <h1 class="text-2xl font-semibold">Housing</h1>
+    <span class="flex-1"></span>
+
+    @if (auth.isAuthenticated()) {
+    <button mat-flat-button color="primary" (click)="createHouse()">
+      New House
+    </button>
+    }
+  </div>
+
+  <!-- Sections by model -->
+  @for (group of housing.modelsWithHouses(); track group.model.id) {
+  <app-model-section
+    class="block"
+    [model]="group.model"
+    [houses]="group.houses"
+    (edit)="onEdit($event)"
+  ></app-model-section>
+  }
+</div>

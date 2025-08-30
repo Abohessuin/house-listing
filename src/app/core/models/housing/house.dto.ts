@@ -1,9 +1,15 @@
-// JSON:API — House DTOs
-
 export interface HousesListResponseDto {
   data: HouseDto[];
 }
 
+export interface HouseSingleResponseDto {
+  data: HouseDto;
+}
+
+export type CreateHouseResponseDto = HouseSingleResponseDto;
+export type UpdateHouseResponseDto = HouseSingleResponseDto;
+
+/** ===== Resource DTO ===== */
 export interface HouseDto {
   id: string;
   type: 'houses';
@@ -15,11 +21,12 @@ export interface HouseDto {
     land_number: string;
     house_type: string;
     model: string | null;
-    status?: 'available' | 'booked';
+
+    /** Backend may return null or unexpected strings (e.g., "availablesss"). */
+    status?: string | null; // UI mapper will sanitize to 'available' | 'booked' | null
   };
 }
 
-// Requests
 export interface CreateHouseRequestDto {
   data: {
     type: 'houses';
@@ -29,8 +36,8 @@ export interface CreateHouseRequestDto {
       block_number: string;
       land_number: string;
       house_type: string;
-      model: string;
-      status?: 'available' | 'booked';
+      model: string; // required on create
+      status?: 'available' | 'booked'; // optional
     };
   };
 }
