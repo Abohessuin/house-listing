@@ -1,0 +1,66 @@
+<mat-card class="rounded-xl border border-gray-100 shadow-sm my-7">
+  <form [formGroup]="form" class="grid grid-cols-12 gap-3 items-end p-3">
+    <mat-form-field appearance="fill" class="col-span-3">
+      <mat-label>House #</mat-label>
+      <mat-icon matPrefix>home</mat-icon>
+      <input matInput formControlName="houseNumber" placeholder="A-001" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="col-span-2">
+      <mat-label>Block</mat-label>
+      <mat-icon matPrefix>view_module</mat-icon>
+      <mat-select formControlName="blockNumber">
+        <mat-option value="">Any</mat-option>
+        @for (blockOption of filters.blockOptions(); track blockOption) {
+        <mat-option [value]="blockOption">{{ blockOption }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="col-span-2">
+      <mat-label>Land</mat-label>
+      <mat-icon matPrefix>map</mat-icon>
+      <mat-select formControlName="landNumber">
+        <mat-option value="">Any</mat-option>
+        @for (landOption of filters.landOptions(); track landOption) {
+        <mat-option [value]="landOption">{{ landOption }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="col-span-2">
+      <mat-label>Min price</mat-label>
+      <mat-icon matPrefix>attach_money</mat-icon>
+      <input
+        matInput
+        type="number"
+        inputmode="numeric"
+        formControlName="minPrice"
+        placeholder="0"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="col-span-2">
+      <mat-label>Max price</mat-label>
+      <mat-icon matPrefix>attach_money</mat-icon>
+      <input
+        matInput
+        type="number"
+        inputmode="numeric"
+        formControlName="maxPrice"
+        placeholder="—"
+      />
+    </mat-form-field>
+
+    <div class="col-span-1 flex justify-end">
+      <button
+        mat-stroked-button
+        color="primary"
+        type="button"
+        (click)="reset()"
+      >
+        Reset
+      </button>
+    </div>
+  </form>
+</mat-card>

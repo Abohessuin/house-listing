@@ -8,17 +8,20 @@ import { MatButtonModule } from '@angular/material/button';
 import { ModelSectionComponent } from '../../features/housing/components/model-section/model-section.component';
 import { HousingService } from '../../features/housing/services/housing.service';
 import { AuthService } from '../../features/auth/services/auth.service';
+import { FilterBarComponent } from '../../features/filter/components/filter-bar/filter-bar.component';
+import { FilterService } from '../../features/filter/services/filter.service';
 
 @Component({
   selector: 'app-housing-list-page',
   standalone: true,
-  imports: [MatButtonModule, ModelSectionComponent],
+  imports: [MatButtonModule, FilterBarComponent, ModelSectionComponent],
   templateUrl: './housing-list-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HousingListPageComponent implements OnInit {
   housing = inject(HousingService);
   auth = inject(AuthService);
+  filter = inject(FilterService);
 
   ngOnInit(): void {
     this.housing.loadAll();
@@ -27,7 +30,6 @@ export class HousingListPageComponent implements OnInit {
   createHouse() {
     console.log('Create house (dialog comes in Part 7)');
   }
-
   onEdit(id: string) {
     console.log('Edit house id:', id);
   }

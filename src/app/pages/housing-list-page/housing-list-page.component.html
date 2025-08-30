@@ -2,7 +2,6 @@
   <div class="flex items-center gap-4">
     <h1 class="text-2xl font-semibold">Housing</h1>
     <span class="flex-1"></span>
-
     @if (auth.isAuthenticated()) {
     <button mat-flat-button color="primary" (click)="createHouse()">
       New House
@@ -10,9 +9,9 @@
     }
   </div>
 
-  @for (group of housing.modelsWithHouses(); track group.model.id) {
+  <app-filter-bar></app-filter-bar>
+  @for (group of filter.filteredModelsWithHouses(); track group.model.id) {
   <app-model-section
-    class="block"
     [model]="group.model"
     [houses]="group.houses"
     (edit)="onEdit($event)"

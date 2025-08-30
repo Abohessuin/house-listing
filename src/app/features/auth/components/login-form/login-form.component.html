@@ -1,25 +1,33 @@
-<form class="space-y-4" (ngSubmit)="submit()" [formGroup]="form">
-  <mat-form-field appearance="outline" class="w-full">
+<form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+  <mat-form-field appearance="fill" subscriptSizing="dynamic" class="w-full">
     <mat-label>Username</mat-label>
-    <input matInput formControlName="username" />
-    @if (form.controls.username.touched && form.controls.username.invalid) {
-    <mat-error> Username is required. </mat-error>
+    <mat-icon matPrefix>person</mat-icon>
+    <input matInput formControlName="username" autocomplete="username" />
+    @if(form.controls.username.invalid && (form.controls.username.dirty ||
+    form.controls.username.touched)) {
+    <mat-error>Username is required</mat-error>
     }
   </mat-form-field>
 
-  <mat-form-field appearance="outline" class="w-full">
+  <mat-form-field appearance="fill" subscriptSizing="dynamic" class="w-full">
     <mat-label>Password</mat-label>
-    <input matInput type="password" formControlName="password" />
-    @if (form.controls.password.touched && form.controls.password.invalid) {
-    <mat-error> Password is required. </mat-error>
+    <mat-icon matPrefix>lock</mat-icon>
+    <input
+      matInput
+      type="password"
+      formControlName="password"
+      autocomplete="current-password"
+    />
+    @if(form.controls.password.invalid && (form.controls.password.dirty ||
+    form.controls.password.touched)) {
+    <mat-error>Password is required</mat-error>
     }
   </mat-form-field>
 
   <button
     mat-flat-button
     color="primary"
-    class="w-full h-11 text-base"
-    type="submit"
+    class="w-full h-10"
     [disabled]="form.invalid"
   >
     Login
