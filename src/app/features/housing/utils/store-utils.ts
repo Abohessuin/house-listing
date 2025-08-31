@@ -10,18 +10,12 @@ export function buildModelsByCode(
   return map;
 }
 
-export function filterVisibleHouses(houses: House[]): House[] {
-  return houses.filter((h) => h.status !== 'booked' && !!h.model);
-}
-
 export function groupModelsWithHouses(
   models: HouseModeling[],
   houses: House[]
 ): HouseModelingWithHouses[] {
-  const visible = filterVisibleHouses(houses);
-
   const byModel = new Map<string, House[]>();
-  for (const h of visible) {
+  for (const h of houses) {
     const key = h.model as string;
     const arr = byModel.get(key);
     if (arr) arr.push(h);

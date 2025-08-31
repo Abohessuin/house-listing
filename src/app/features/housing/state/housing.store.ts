@@ -13,12 +13,10 @@ import {
 } from './house-models.feature';
 import { removeAllEntities } from '@ngrx/signals/entities';
 import { withHousesFeature, HOUSES_COLLECTION } from './houses.feature';
-import {
-  filterVisibleHouses,
-  groupModelsWithHouses,
-} from '../utils/store-utils';
+import { groupModelsWithHouses } from '../utils/store-utils';
 import { withDevtools } from '@angular-architects/ngrx-toolkit';
 import { HouseModelingWithHouses } from '../../../core/models/housing/model-with-houses.model';
+import { filterVisibleHouses } from '../../../core/utils/helper';
 
 export const HOUSING_STORE_NAME = 'housing';
 

@@ -10,6 +10,7 @@ import { HousingService } from '../../features/housing/services/housing.service'
 import { AuthService } from '../../features/auth/services/auth.service';
 import { FilterBarComponent } from '../../features/filter/components/filter-bar/filter-bar.component';
 import { FilterService } from '../../features/filter/services/filter.service';
+import { HousingEditService } from '../../features/housing-edit/services/housing-edit.service';
 
 @Component({
   selector: 'app-housing-list-page',
@@ -22,15 +23,16 @@ export class HousingListPageComponent implements OnInit {
   housing = inject(HousingService);
   auth = inject(AuthService);
   filter = inject(FilterService);
-
+  housingEdit = inject(HousingEditService);
   ngOnInit(): void {
     this.housing.loadAll();
   }
 
   createHouse() {
-    console.log('Create house (dialog comes in Part 7)');
+    this.housingEdit.openCreateDialog();
   }
-  onEdit(id: string) {
-    console.log('Edit house id:', id);
+
+  onEdit(houseId: string) {
+    this.housingEdit.openEditDialog(houseId);
   }
 }

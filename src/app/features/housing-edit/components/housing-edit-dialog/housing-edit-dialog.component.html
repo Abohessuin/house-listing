@@ -1,0 +1,76 @@
+<!-- header -->
+<h2 class="text-lg font-semibold px-6 pt-5">{{ title }}</h2>
+
+<!-- progress -->
+@if (pending) {
+<mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+
+<form [formGroup]="form" class="p-6 grid grid-cols-12 gap-4">
+  <mat-form-field appearance="fill" class="col-span-6">
+    <mat-label>House #</mat-label>
+    <mat-icon matPrefix>home</mat-icon>
+    <input matInput formControlName="houseNumber" />
+    @if (form.controls.houseNumber.hasError('duplicateHouseNumber')) {
+    <mat-error>House number already exists</mat-error>
+    } @if (form.controls.houseNumber.hasError('server')) {
+    <mat-error>{{ form.controls.houseNumber.getError("server") }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="col-span-3">
+    <mat-label>Block</mat-label>
+    <input matInput formControlName="blockNumber" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="col-span-3">
+    <mat-label>Land</mat-label>
+    <input matInput formControlName="landNumber" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="col-span-6">
+    <mat-label>Model</mat-label>
+    <mat-select formControlName="model">
+      @for (code of modelOptions(); track code) {
+      <mat-option [value]="code">{{ code }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="col-span-6">
+    <mat-label>House type</mat-label>
+    <mat-select formControlName="houseType">
+      @for (t of houseTypeOptions; track t) {
+      <mat-option [value]="t">{{ t }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="col-span-6">
+    <mat-label>Price</mat-label>
+    <mat-icon matPrefix>attach_money</mat-icon>
+    <input matInput type="number" formControlName="price" />
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="col-span-6">
+    <mat-label>Status</mat-label>
+    <mat-select formControlName="status">
+      <mat-option [value]="null">—</mat-option>
+      @for (s of statusOptions; track s) {
+      <mat-option [value]="s">{{ s }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <div class="col-span-12 flex justify-end gap-3 pt-2">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="submit()"
+      [disabled]="form.invalid || pending"
+    >
+      {{ mode === "create" ? "Create House" : "Save Changes" }}
+    </button>
+  </div>
+</form>

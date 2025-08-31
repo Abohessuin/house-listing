@@ -25,6 +25,7 @@ export class AuthService {
   }
 
   login(username: string, password: string) {
+    console.log('aloooo');
     this.store.setPending(true);
     this.store.setError(null);
 
