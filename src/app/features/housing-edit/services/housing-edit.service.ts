@@ -23,12 +23,10 @@ export class HousingEditService {
   private readonly api = inject(HousingEditApiService);
   private readonly store = inject(HousingStore);
 
-  // expose models for selects where needed
   readonly allModelCodes = computed(() =>
     this.store.allModels().map((m) => m.model)
   );
 
-  // ===== CRUD (observables so dialog can surface server errors) =====
   createHouse$(house: House) {
     const request: CreateHouseRequestDto = toCreateHouseRequest(house);
     this.store.setPending(true);
@@ -56,7 +54,6 @@ export class HousingEditService {
     );
   }
 
-  // ===== Dialog openers =====
   openCreateDialog() {
     const data: HousingEditDialogData = { mode: 'create' };
     this.dialog.open(HousingEditDialogComponent, {

@@ -14,7 +14,6 @@ export function toCreateHouseRequest(model: House): CreateHouseRequestDto {
         block_number: model.blockNumber,
         land_number: model.landNumber,
         house_type: model.houseType,
-        // API requires a string for create; ensure not null (form should enforce selection)
         model: model.model ?? '',
         ...(model.status ? { status: model.status } : {}),
       },

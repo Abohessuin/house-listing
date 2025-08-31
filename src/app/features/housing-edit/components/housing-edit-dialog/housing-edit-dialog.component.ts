@@ -64,7 +64,6 @@ export class HousingEditDialogComponent {
   readonly mode: 'create' | 'edit' = this.dialogData.mode;
   readonly title = this.mode === 'create' ? 'Create House' : 'Edit House';
 
-  // select options
   readonly modelOptions = computed(() =>
     this.housingStore.allModels().map((m) => m.model)
   );

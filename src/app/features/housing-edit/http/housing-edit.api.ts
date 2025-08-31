@@ -9,7 +9,7 @@ import { HouseSingleResponseDto } from '../../../core/models/housing/house.dto';
 
 @Injectable({ providedIn: 'root' })
 export class HousingEditApiService {
-  private readonly baseUrl = environment.apiBaseUrl; // same source you use elsewhere
+  private readonly baseUrl = environment.apiBaseUrl;  
 
   constructor(private http: HttpClient) {}
 
