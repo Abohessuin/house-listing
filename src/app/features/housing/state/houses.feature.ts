@@ -8,7 +8,6 @@ import {
 } from '@ngrx/signals';
 import {
   addEntities,
-  removeAllEntities,
   setAllEntities,
   updateEntity,
   withEntities,
@@ -61,10 +60,6 @@ export function withHousesFeature() {
             }
           )
         );
-      },
-
-      clearHouses() {
-        patchState(store, removeAllEntities({ collection: HOUSES_COLLECTION }));
       },
     })),
 

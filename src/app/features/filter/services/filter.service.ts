@@ -1,7 +1,7 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { FilterStore } from '../state/filter.store';
 import { applyFilters } from '../utils/filter-utils';
-import { FilterCriteria, FilterKey } from '../models/filter.model';
+import { FilterCriteria } from '../models/filter.model';
 import { AuthService } from '../../auth/services/auth.service';
 import { HousingStore } from '../../housing/state/housing.store';
 import {
@@ -53,9 +53,7 @@ export class FilterService {
   setCriteria(patch: Partial<FilterCriteria>) {
     this.filterStore.setCriteria(patch);
   }
-  setField<K extends FilterKey>(key: K, value: FilterCriteria[K]) {
-    this.filterStore.setField(key, value);
-  }
+
   reset() {
     this.filterStore.reset();
   }

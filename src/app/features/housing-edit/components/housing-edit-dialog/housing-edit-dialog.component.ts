@@ -27,9 +27,6 @@ import { HousingStore } from '../../../housing/state/housing.store';
 import { HousingEditService } from '../../services/housing-edit.service';
 import { HousingEditDialogData } from '../../models/housing-edit-dialog.model';
 
-import { FieldError } from '../../../../core/models/errors/field-error.model';
-import { mapJsonApiErrors } from '../../../../core/models/errors/jsonapi-error.mapper';
-
 type HousingFormGroup = FormGroup<{
   houseNumber: FormControl<string>;
   blockNumber: FormControl<string>;
@@ -123,7 +120,6 @@ export class HousingEditDialogComponent {
     }
   }
 
-  // ---- validators ----
   private uniqueHouseNumberValidator(): ValidatorFn {
     const currentId =
       this.mode === 'edit'
@@ -142,7 +138,6 @@ export class HousingEditDialogComponent {
     };
   }
 
-  // ---- actions ----
   submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -167,7 +162,7 @@ export class HousingEditDialogComponent {
         next: (created) => {
           if (created) this.dialogRef.close(true);
         },
-        error: (err) => this.applyServerErrors(err),
+        error: (err) => console.debug(err), // we can notify or we can agree with backend on custom error for fields
         complete: () => (this.pending = false),
       });
     } else {
@@ -187,7 +182,7 @@ export class HousingEditDialogComponent {
         next: (updated) => {
           if (updated) this.dialogRef.close(true);
         },
-        error: (err) => this.applyServerErrors(err),
+        error: (err) => console.debug(err), // we can notify or we can agree with backend on custom error for fields
         complete: () => (this.pending = false),
       });
     }
@@ -195,29 +190,5 @@ export class HousingEditDialogComponent {
 
   cancel(): void {
     this.dialogRef.close(false);
-  }
-
-  private applyServerErrors(err: unknown): void {
-    const fieldErrors: FieldError[] = mapJsonApiErrors(err);
-    if (!fieldErrors.length) return;
-
-    const dtoToFormMap: Record<string, keyof HousingFormGroup['controls']> = {
-      house_number: 'houseNumber',
-      block_number: 'blockNumber',
-      land_number: 'landNumber',
-      model: 'model',
-      house_type: 'houseType',
-      price: 'price',
-      status: 'status',
-    };
-
-    for (const fe of fieldErrors) {
-      const controlName = dtoToFormMap[fe.field];
-      const control = controlName ? this.form.controls[controlName] : null;
-      if (control) {
-        control.setErrors({ server: fe.message, ...control.errors });
-        control.markAsTouched();
-      }
-    }
   }
 }

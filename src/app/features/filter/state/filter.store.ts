@@ -8,7 +8,6 @@ import {
 } from '@ngrx/signals';
 import {
   FilterCriteria,
-  FilterKey,
   FilterState,
   FILTER_KEYS,
 } from '../models/filter.model';
@@ -57,15 +56,6 @@ export const FilterStore = signalStore(
         }
       }
       patchState(store, { criteria: next });
-    },
-
-    setField<K extends FilterKey>(key: K, value: FilterCriteria[K]) {
-      patchState(store, {
-        criteria: {
-          ...store.criteria(),
-          [key]: coerceField(key, value),
-        } as FilterCriteria,
-      });
     },
 
     reset() {

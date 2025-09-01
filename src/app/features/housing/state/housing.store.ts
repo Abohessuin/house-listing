@@ -7,12 +7,8 @@ import {
   withState,
 } from '@ngrx/signals';
 
-import {
-  withHouseModelsFeature,
-  HOUSE_MODELS_COLLECTION,
-} from './house-models.feature';
-import { removeAllEntities } from '@ngrx/signals/entities';
-import { withHousesFeature, HOUSES_COLLECTION } from './houses.feature';
+import { withHouseModelsFeature } from './house-models.feature';
+import { withHousesFeature } from './houses.feature';
 import { groupModelsWithHouses } from '../utils/store-utils';
 import { withDevtools } from '@angular-architects/ngrx-toolkit';
 import { HouseModelingWithHouses } from '../../../core/models/housing/model-with-houses.model';
@@ -51,16 +47,6 @@ export const HousingStore = signalStore(
   })),
 
   withMethods((store) => ({
-    clear() {
-      patchState(
-        store,
-        {
-          ...PARENT_INITIAL,
-        },
-        removeAllEntities({ collection: HOUSE_MODELS_COLLECTION }),
-        removeAllEntities({ collection: HOUSES_COLLECTION })
-      );
-    },
     setLoaded(loaded: boolean) {
       patchState(store, { loaded });
     },

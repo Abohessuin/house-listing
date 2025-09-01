@@ -6,13 +6,7 @@ import {
   withComputed,
   withMethods,
 } from '@ngrx/signals';
-import {
-  addEntities,
-  removeAllEntities,
-  setAllEntities,
-  updateEntity,
-  withEntities,
-} from '@ngrx/signals/entities';
+import { setAllEntities, withEntities } from '@ngrx/signals/entities';
 import { buildModelsByCode } from '../utils/store-utils';
 import { HouseModeling } from '../../../core/models/housing/house-modeling.model';
 
@@ -34,44 +28,6 @@ export function withHouseModelsFeature() {
             collection: HOUSE_MODELS_COLLECTION,
             selectId: (e) => e[HOUSE_MODELS_ID_KEY] as any,
           })
-        );
-      },
-
-      /** Upsert semantics: try update, then add if missing */
-      upsertHouseModel(model: HouseModeling) {
-        patchState(
-          store,
-          updateEntity(
-            { id: model[HOUSE_MODELS_ID_KEY] as any, changes: model },
-            {
-              collection: HOUSE_MODELS_COLLECTION,
-              selectId: (e: HouseModeling) => e[HOUSE_MODELS_ID_KEY] as any,
-            }
-          ),
-          addEntities([model], {
-            collection: HOUSE_MODELS_COLLECTION,
-            selectId: (e) => e[HOUSE_MODELS_ID_KEY] as any,
-          })
-        );
-      },
-
-      updateHouseModel(id: string, partial: Partial<HouseModeling>) {
-        patchState(
-          store,
-          updateEntity(
-            { id: id as any, changes: partial as any },
-            {
-              collection: HOUSE_MODELS_COLLECTION,
-              selectId: (e: HouseModeling) => e[HOUSE_MODELS_ID_KEY] as any,
-            }
-          )
-        );
-      },
-
-      clearHouseModels() {
-        patchState(
-          store,
-          removeAllEntities({ collection: HOUSE_MODELS_COLLECTION })
         );
       },
     })),

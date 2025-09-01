@@ -1,11 +1,6 @@
 // src/app/models/housing/house.mapper.ts
 
-import {
-  CreateHouseRequestDto,
-  HouseDto,
-  HousesListResponseDto,
-  UpdateHouseRequestDto,
-} from './house.dto';
+import { HouseDto, HousesListResponseDto } from './house.dto';
 import { House } from './house.model';
 
 export function toHouse(dto: HouseDto): House {
